@@ -51,12 +51,4 @@ public interface NonEmptyDictionaryInterfaceTest extends DictionaryInterfaceTest
         assertEquals(getExistingDefinitions(existingWord), dict.getDefinitions(existingWord));
     }
 
-
-
-//    @Test
-//    default void getDefinitions_wordNotDefined_throwNotDefinedException () throws NotDefinedException {
-//        Dictionary dict = getDictionary();
-//        assertThrows(NotDefinedException.class, () -> dict.getDefinitions(getNonExistingWord()));
-//    }
-
 }
