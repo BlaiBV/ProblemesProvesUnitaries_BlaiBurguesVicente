@@ -22,7 +22,7 @@ public interface DictionaryInterfaceTest {
     }
 
     @Test
-    default void defineWord_newWordWithDefinition_getDefinitionsSizeOne () throws NotDefinedException {
+    default void defineWord_newWordWithDefinition_storesOneDefinition () throws NotDefinedException {
         Dictionary dict = getDictionary();
         String newWord = getNonExistingWord();
         dict.defineWord(newWord, "Definició genèrica");
@@ -30,7 +30,7 @@ public interface DictionaryInterfaceTest {
     }
 
     @Test
-    default void defineWord_newWordWithTwoDefinitions_getDefinitionsSizeTwo () throws NotDefinedException {
+    default void defineWord_newWordWithTwoDefinitions_storesTwoDefinitions () throws NotDefinedException {
         Dictionary dict = getDictionary();
         String newWord = getNonExistingWord();
         dict.defineWord(newWord, "Definició genèrica 1");
