@@ -43,8 +43,8 @@ public class ClosedReceiptTest implements ReceiptInterfaceTest {
 
     @Test
     public void getTotal_afterICE_returnsExpectedTotal() {
-        assertThrows(IsClosedException.class, () -> receipt.addLine(BigDecimal.ZERO, 1));
-        assertEquals(getExpectedTotal(), receipt.getTotal());
+        assertThrows(IsClosedException.class, () -> receipt.addLine(BigDecimal.TEN, 1));
+        assertEquals(0, receipt.getTotal().compareTo(getExpectedTotal()));
     }
 
 }

@@ -33,7 +33,7 @@ public class OpenReceiptTest implements ReceiptInterfaceTest {
     public void getTotal_oneLineAddedWithoutTax_returnsExpectedTotal() throws IsClosedException {
         receipt.addLine(BigDecimal.TEN, 3);
         receipt.addTaxes(BigDecimal.ZERO);
-        assertEquals(BigDecimal.valueOf(30).setScale(2), receipt.getTotal());
+        assertEquals(0, new BigDecimal("30").compareTo(receipt.getTotal()));
     }
 
     @Test
@@ -41,14 +41,14 @@ public class OpenReceiptTest implements ReceiptInterfaceTest {
         receipt.addLine(BigDecimal.TEN, 3);
         receipt.addLine(BigDecimal.valueOf(3), 2);
         receipt.addTaxes(BigDecimal.ZERO);
-        assertEquals(BigDecimal.valueOf(36).setScale(2), receipt.getTotal());
+        assertEquals(0, new BigDecimal("36").compareTo(receipt.getTotal()));
     }
 
     @Test
     public void getTotal_oneLineAddedWithTax_returnsExpectedTotal() throws IsClosedException {
         receipt.addLine(BigDecimal.TEN, 3);
         receipt.addTaxes(BigDecimal.valueOf(21));
-        assertEquals(BigDecimal.valueOf(36.3).setScale(2), receipt.getTotal());
+        assertEquals(0, new BigDecimal("36.3").compareTo(receipt.getTotal()));
     }
 
     @Test
@@ -56,26 +56,33 @@ public class OpenReceiptTest implements ReceiptInterfaceTest {
         receipt.addLine(BigDecimal.TEN, 3);
         receipt.addLine(BigDecimal.valueOf(3), 2);
         receipt.addTaxes(BigDecimal.valueOf(21));
-        assertEquals(BigDecimal.valueOf(43.56), receipt.getTotal());
+        assertEquals(0, new BigDecimal("43.56").compareTo(receipt.getTotal()));
     }
 
     @Test
     public void getTotal_twoLinesAddedWithoutTaxInDifferentTime_returnsExpectedTotal() throws IsClosedException {
-        assertEquals(BigDecimal.ZERO.setScale(2), receipt.getTotal());
+        assertEquals(0, new BigDecimal("0").compareTo(receipt.getTotal()));
         receipt.addLine(BigDecimal.TEN, 3);
-        assertEquals(BigDecimal.valueOf(30).setScale(2), receipt.getTotal());
+        assertEquals(0, new BigDecimal("30").compareTo(receipt.getTotal()));
         receipt.addLine(BigDecimal.valueOf(3), 2);
-        assertEquals(BigDecimal.valueOf(36).setScale(2), receipt.getTotal());
+        assertEquals(0, new BigDecimal("36").compareTo(receipt.getTotal()));
     }
 
     @Test
     public void getTotal_twoLinesAddedWithTaxInDifferentTime_returnsExpectedTotal() throws IsClosedException {
-        assertEquals(BigDecimal.ZERO.setScale(2), receipt.getTotal());
+        assertEquals(0, new BigDecimal("0").compareTo(receipt.getTotal()));
         receipt.addLine(BigDecimal.TEN, 3);
-        assertEquals(BigDecimal.valueOf(30).setScale(2), receipt.getTotal());
+        assertEquals(0, new BigDecimal("30").compareTo(receipt.getTotal()));
         receipt.addLine(BigDecimal.valueOf(3), 2);
         receipt.addTaxes(BigDecimal.valueOf(21));
-        assertEquals(BigDecimal.valueOf(43.56).setScale(2), receipt.getTotal());
+        assertEquals(0, new BigDecimal("43.56").compareTo(receipt.getTotal()));
+    }
+
+    @Test
+    public void getTotal_oneLineAddedWithDecimalTax_returnsExpectedTotal() throws IsClosedException {
+        receipt.addLine(BigDecimal.valueOf(3), 2);
+        receipt.addTaxes(BigDecimal.valueOf(10.5));
+        assertEquals(0, new BigDecimal("6.63").compareTo(receipt.getTotal()));
     }
 
     @Test

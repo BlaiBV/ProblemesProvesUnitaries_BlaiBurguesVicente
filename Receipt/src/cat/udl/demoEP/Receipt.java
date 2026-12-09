@@ -8,7 +8,7 @@ import java.util.List;
 
 public class Receipt {
 
-    public class ReceiptLine {
+    private static class ReceiptLine {
         private BigDecimal pricePerUnit;
         private int numUnits;
 

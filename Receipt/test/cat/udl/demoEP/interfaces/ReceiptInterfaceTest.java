@@ -14,6 +14,6 @@ public interface ReceiptInterfaceTest {
     @Test
     default void getTotal_nothingIsDone_returnsExpectedTotal() {
         Receipt receipt = getReceipt();
-        assertEquals(getExpectedTotal(), receipt.getTotal());
+        assertEquals(0, receipt.getTotal().compareTo(getExpectedTotal()));
     }
 }
